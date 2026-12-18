@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Vinted Studio</title>
+<meta name="claude:search" content="Handy- und Desktop-Seite für Vinted-Verkäufer: Fotos aufnehmen oder hochladen, Claude gruppiert sie automatisch zu einzelnen Artikeln und erstellt Titel, Beschreibung, Zustand und Preis. Entwürfe bleiben gespeichert, Vorschau vor dem Abschicken an Vinted.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#14181b;--mu:#6c767d;--ac:#0aa8b0;--ac2:#6a5cff;--bd:#e2e6ea;--sh:0 6px 24px rgba(20,30,40,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1113;--card:#181c1f;--tx:#eef1f3;--mu:#98a2a8;--bd:#272d31;--sh:0 6px 24px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#0e1113;--card:#181c1f;--tx:#eef1f3;--mu:#98a2a8;--bd:#272d31;--sh:0 6px 24px rgba(0,0,0,.4)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+main{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+h1{font-size:22px;margin:0;letter-spacing:-.02em}h1 span{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.seg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--mu);padding:7px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}.seg .on{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:var(--sh);margin-bottom:16px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:14px;padding:13px 16px;color:#fff;background:linear-gradient(90deg,var(--ac),var(--ac2));cursor:pointer}
+.btn.sec{background:transparent;color:var(--tx);border:1px solid var(--bd)}.btn:disabled{opacity:.45;cursor:default}.btn.big{width:100%}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tray{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px}.tray img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+.hint{color:var(--mu);font-size:14px}#msg{margin:10px 0 0;color:var(--mu);font-size:14px;min-height:1em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.it{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:var(--sh)}
+.it img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}.it div{padding:10px 12px}.it b{display:block;font-size:15px;line-height:1.25;max-height:2.5em;overflow:hidden}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--bd);color:var(--mu);margin:4px 4px 0 0}.pill.ok{color:#17a05a;border-color:#17a05a}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet{background:var(--bg);width:100%;max-width:920px;max-height:94vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px;display:grid;gap:16px}
+@media(min-width:800px){.ov{align-items:center}.sheet{border-radius:22px;grid-template-columns:1fr 1fr}}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;gap:6px}.car img{width:100%;flex:none;scroll-snap-align:center;aspect-ratio:4/5;object-fit:cover;border-radius:14px}
+.pv h2{font-size:20px;margin:12px 0 2px}.price{font-size:22px;font-weight:700;color:var(--ac)}.pv p{white-space:pre-wrap;margin:10px 0}
+label{display:block;font-size:12px;color:var(--mu);margin:9px 0 3px}input,textarea{width:100%;font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px}textarea{min-height:130px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stack{display:grid;gap:8px;margin-top:12px}.empty{text-align:center;color:var(--mu);padding:26px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><h1>📸 Vinted <span>Studio</span></h1><div class="seg" id="seg"><button data-o="Jonah">Jonah</button><button data-o="Mats">Mats</button></div></header>
+<section class="card">
+  <input id="cam" type="file" accept="image/*" capture="environment" hidden>
+  <input id="gal" type="file" accept="image/*" multiple hidden>
+  <div class="acts"><button class="btn" id="shot">📷 Foto aufnehmen</button><button class="btn sec" id="pick">🖼️ Aus Galerie</button></div>
+  <p class="hint" style="margin:10px 0 0">Mach Fotos von allen Artikeln hintereinander – Claude sortiert sie selbst zu einzelnen Inseraten.</p>
+  <div class="tray" id="tray"></div>
+  <button class="btn big" id="go" disabled>✨ Sortieren &amp; Inserate erstellen</button>
+  <div id="msg"></div>
+</section>
+<h3 style="margin:22px 0 10px">Entwürfe</h3>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty">Noch nichts da. Fotos aufnehmen, dann erscheinen hier die Inserate.</div>
+</main>
+<div class="ov" id="ov" hidden><div class="sheet" id="sheet"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let tray=[],drafts=[],sample=null,owner='Jonah',cur=null,urls=new WeakMap();
+try{owner=localStorage.getItem('owner')||'Jonah'}catch(e){}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const url=b=>{if(!urls.has(b))urls.set(b,URL.createObjectURL(b));return urls.get(b)};
+const msg=t=>$('msg').textContent=t||'';
+/* Speicher: IndexedDB, nur in diesem Browser */
+let DB=null;
+function open(){return new Promise(r=>{try{const q=indexedDB.open('vstudio',1);q.onupgradeneeded=()=>q.result.createObjectStore('r',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})}
+const run=(m,f)=>DB?new Promise(r=>{try{const t=DB.transaction('r',m),q=f(t.objectStore('r'));t.oncomplete=()=>r(q&&q.result);t.onerror=()=>r(null)}catch(e){r(null)}}):Promise.resolve(null);
+const save=o=>run('readwrite',s=>s.put(o)),rm=id=>run('readwrite',s=>s.delete(id));
+(async()=>{DB=await open();const all=(await run('readonly',s=>s.getAll()))||[];tray=all.filter(x=>x.k==='t').sort((a,b)=>a.at-b.at);drafts=all.filter(x=>x.k==='d').sort((a,b)=>b.at-a.at);draw();
+sample={json:async(p,o)=>{const imgs=await Promise.all(o.images.map(b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)})));const r=await fetch('/.netlify/functions/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:p,images:imgs})});if(!r.ok)throw new Error('Server '+r.status);return r.json()}};draw()})();
+/* Eingang */
+async function addPhotos(list){for(const f of list){const o={id:uid(),k:'t',at:Date.now(),blob:f};tray.push(o);await save(o)}draw();msg('')}
+$('shot').onclick=()=>$('cam').click();$('pick').onclick=()=>$('gal').click();
+$('cam').onchange=e=>{addPhotos(e.target.files);e.target.value=''};$('gal').onchange=e=>{addPhotos(e.target.files);e.target.value=''};
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{owner=b.dataset.o;try{localStorage.setItem('owner',owner)}catch(e){}draw()});
+function draw(){
+ document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.o===owner));
+ const T=$('tray');T.textContent='';tray.forEach(p=>{const i=new Image();i.src=url(p.blob);i.onclick=async()=>{tray=tray.filter(x=>x!==p);await rm(p.id);draw()};T.appendChild(i)});
+ $('go').disabled=!tray.length||!sample;
+ const G=$('grid');G.textContent='';$('empty').hidden=drafts.length>0;
+ drafts.forEach(d=>{const c=document.createElement('div');c.className='it';const i=new Image();i.src=url(d.photos[0]);const w=document.createElement('div'),b=document.createElement('b');b.textContent=d.f.titel||'Ohne Titel';
+  const p=document.createElement('span');p.className='pill';p.textContent=(d.f.preis?d.f.preis+' €':'–')+' · '+d.owner;const s=document.createElement('span');s.className='pill'+(d.done?' ok':'');s.textContent=d.done?'Hochgeladen':'Entwurf';
+  w.append(b,p,s);c.append(i,w);c.onclick=()=>edit(d);G.appendChild(c)});
+}
+/* Sortieren */
+function shrink(f){return new Promise(r=>{const i=new Image();i.onload=()=>{const s=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(r,'image/jpeg',.78)};i.src=url(f)})}
+$('go').onclick=async()=>{$('go').disabled=true;
+ const batch=tray.slice(0,14);msg(`Claude sortiert ${batch.length} Foto(s) …`);
+ try{const imgs=await Promise.all(batch.map(p=>shrink(p.blob)));
+  const j=await sample.json(`Du hilfst beim Verkauf gebrauchter Artikel auf Vinted.de. Du bekommst ${batch.length} Fotos in der Reihenfolge 1 bis ${batch.length}. Mehrere Fotos zeigen oft denselben Artikel (Vorder-/Rückseite, Etikett, Details). Gruppiere sie nach Artikel. Antworte NUR mit JSON ohne Markdown: {"artikel":[{"bilder":[Nummern],"titel":"max 60 Zeichen Marke+Artikel+Größe+Farbe","beschreibung":"4-7 kurze freundliche Zeilen, nur Sichtbares, nichts erfinden, am Ende 3-5 Hashtags","kategorie":"","marke":"leer wenn unklar","groesse":"leer wenn unklar","zustand":"Neu mit Etikett|Neu ohne Etikett|Sehr gut|Gut|Zufriedenstellend","farbe":"","preis":"realistischer Vinted-Richtwert in Euro als Zahl oder Spanne, z. B. 15-20"}]}. Jedes Foto gehört zu genau einem Artikel. Alles auf Deutsch.`,{images:imgs,modelTier:'default'});
+  const used=new Set();
+  for(const a of (j.artikel||[])){const idx=(a.bilder||[]).map(n=>n-1).filter(n=>batch[n]&&!used.has(n));if(!idx.length)continue;idx.forEach(n=>used.add(n));
+   const {bilder,...f}=a;const d={id:uid(),k:'d',at:Date.now(),owner,done:false,f,photos:idx.map(n=>batch[n].blob)};drafts.unshift(d);await save(d)}
+  for(const n of used){await rm(batch[n].id)}tray=tray.filter(p=>!batch.some((b,n)=>b===p&&used.has(n)));
+  msg(`${used.size?'Fertig: ':''}${j.artikel?j.artikel.length:0} Inserat(e) erstellt.`+(tray.length?` ${tray.length} Foto(s) übrig – nochmal tippen.`:''))}
+ catch(e){msg('Fehler: '+(e&&e.message||e))}draw()};
+/* Editor mit Vorschau */
+const FIELDS=[['titel','Titel'],['kategorie','Kategorie'],['marke','Marke'],['groesse','Größe'],['zustand','Zustand'],['farbe','Farbe'],['preis','Preis (€)']];
+function full(d){const f=d.f;return `${f.titel||''}\n\n${f.beschreibung||''}\n\nZustand: ${f.zustand||''}${f.groesse?'\nGröße: '+f.groesse:''}${f.marke?'\nMarke: '+f.marke:''}${f.farbe?'\nFarbe: '+f.farbe:''}`}
+function edit(d){cur=d;const S=$('sheet');S.textContent='';
+ const pv=document.createElement('div');pv.className='pv';const car=document.createElement('div');car.className='car';d.photos.forEach(b=>{const i=new Image();i.src=url(b);car.appendChild(i)});
+ const h=document.createElement('h2'),pr=document.createElement('div'),pl=document.createElement('div'),ds=document.createElement('p');pr.className='price';
+ pv.append(car,h,pr,pl,ds);
+ const upd=()=>{h.textContent=d.f.titel||'Ohne Titel';pr.textContent=d.f.preis?d.f.preis+' €':'';pl.textContent='';[d.f.zustand,d.f.groesse,d.f.marke,d.f.farbe,d.f.kategorie].filter(Boolean).forEach(t=>{const s=document.createElement('span');s.className='pill';s.textContent=t;pl.appendChild(s)});ds.textContent=d.f.beschreibung||''};
+ const fm=document.createElement('div');
+ const mk=(k,l,ta)=>{const w=document.createElement('div'),lb=document.createElement('label'),inp=document.createElement(ta?'textarea':'input');lb.textContent=l;inp.value=d.f[k]||'';inp.oninput=()=>{d.f[k]=inp.value;upd();save(d)};w.append(lb,inp);return w};
+ fm.append(mk('titel','Titel'),mk('beschreibung','Beschreibung',1));
+ const two=document.createElement('div');two.className='two';['kategorie','marke','groesse','zustand','farbe','preis'].forEach(k=>two.appendChild(mk(k,FIELDS.find(x=>x[0]===k)[1])));fm.appendChild(two);
+ const st=document.createElement('div');st.className='stack';
+ const bt=(t,c,f)=>{const b=document.createElement('button');b.className='btn '+c;b.textContent=t;b.onclick=f;st.appendChild(b);return b};
+ const note=document.createElement('div');note.className='hint';
+ bt('🚀 Hochladen auf Vinted ('+d.owner+')','',async()=>{try{await navigator.clipboard.writeText(full(d));note.textContent='Text kopiert – in Vinted Fotos wählen und einfügen. Dieser Entwurf gehört zu '+d.owner+' – in Vinted muss dafür '+d.owner+' eingeloggt sein.'}catch(e){note.textContent='Kopieren nicht erlaubt – Text bitte manuell markieren.'}window.open('https://www.vinted.de/items/new','_blank')});
+ bt('Fotos + Text teilen (Handy)','sec',async()=>{const files=d.photos.map((b,i)=>new File([b],`foto${i+1}.jpg`,{type:b.type||'image/jpeg'}));try{await navigator.clipboard.writeText(full(d))}catch(e){}try{await navigator.share({files,text:full(d),title:d.f.titel})}catch(e){note.textContent='Teilen wird hier nicht unterstützt.'}});
+ bt(d.done?'Wieder auf „Entwurf“':'✓ Als hochgeladen markieren','sec',()=>{d.done=!d.done;save(d);close();draw()});
+ bt('Löschen','sec',async()=>{drafts=drafts.filter(x=>x!==d);await rm(d.id);close();draw()});
+ bt('Schließen','sec',()=>{close();draw()});
+ fm.append(st,note);S.append(pv,fm);upd();$('ov').hidden=false}
+const close=()=>{$('ov').hidden=true;cur=null};
+$('ov').onclick=e=>{if(e.target===$('ov')){close();draw()}};
+draw();
+</script>
+</body>
+</html>
